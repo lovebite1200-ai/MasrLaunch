@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasrLaunch Pro 
+-Business & Marketing Hub- </title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              arabic: ["Cairo", "Inter", "sans-serif"]
+            },
+            colors: {
+              slatebg: {
+                950: "#070B14",
+                900: "#0B1120",
+                800: "#111827",
+                700: "#1E293B"
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: "Inter", sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: "Cairo", "Inter", sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1E293B;
+    }
+    .rtl-text {
+      direction: rtl;
+      font-family: "Cairo", "Inter", sans-serif;
+      text-align: right;
+    }
+    input[type="range"] {
+      accent-color: #10B981;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Floating Support Help Button (Bottom-Left) -->
+  <a href="mailto:omar.tamer2522@gmail.com?subject=MasrLaunch%20Pro%20Support"
+     class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-slatebg-800/95 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 shadow-xl backdrop-blur-md text-xs font-semibold transition">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+    </svg>
+    <span data-i18n="helpBtn">Need Help?</span>
+  </a>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-30 bg-slatebg-950/90 backdrop-blur-md border-b border-slatebg-700/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <button type="button" data-view="home" class="flex items-center gap-2.5 text-start shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <span class="text-slatebg-950 font-extrabold text-sm">ML</span>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <p class="text-sm font-extrabold text-white tracking-tight">MasrLaunch <span class="text-emerald-400">Pro</span></p>
+            <p data-i18n="brandSub" class="text-[10px] text-slate-400">Egypt Business & Marketing Hub</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button type="button" data-view="home" data-i18n="navHome" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">Home</button>
+          <button type="button" data-view="calculator" data-i18n="navCalc" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">Calculator</button>
+          <button type="button" data-view="scripts" data-i18n="navScripts" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">Ad Scripts</button>
+          <button type="button" data-view="calendar" data-i18n="navCal" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">30-Day Plan</button>
+          <button type="button" data-view="audit" data-i18n="navAudit" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">Audit</button>
+          <button type="button" data-view="pricing" data-i18n="navPricing" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slatebg-800 transition">Pricing</button>
+          <button type="button" id="admin-nav-btn" data-view="admin" class="hidden nav-btn px-3 py-2 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition flex items-center gap-1.5">
+            <span data-i18n="navAdmin">Owner Admin</span>
+            <span id="admin-pending-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slatebg-950 text-[10px] font-extrabold leading-none">0</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slatebg-800 border border-slatebg-700 text-[11px] font-bold text-slate-200">
+            <span id="user-tier-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="user-tier-label">Guest</span>
+          </div>
+
+          <button type="button" id="lang-toggle-btn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-emerald-400 border border-slatebg-700 transition">
+            عربي
+          </button>
+
+          <button type="button" id="auth-open-btn" data-i18n="signIn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+            Sign In
+          </button>
+          <button type="button" id="signout-btn" data-i18n="signOut" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 transition">
+            Sign Out
+          </button>
+
+          <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slatebg-800 border border-slatebg-700 text-slate-300 hover:text-white" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slatebg-700/70 space-y-1">
+        <button type="button" data-view="home" data-i18n="navHome" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">Home</button>
+        <button type="button" data-view="calculator" data-i18n="navCalc" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">Calculator</button>
+        <button type="button" data-view="scripts" data-i18n="navScripts" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">Ad Scripts</button>
+        <button type="button" data-view="calendar" data-i18n="navCal" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">30-Day Plan</button>
+        <button type="button" data-view="audit" data-i18n="navAudit" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">Audit</button>
+        <button type="button" data-view="pricing" data-i18n="navPricing" class="w-full text-start px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-slatebg-800">Pricing</button>
+        <button type="button" id="admin-mobile-nav-btn" data-view="admin" data-i18n="navAdmin" class="hidden w-full text-start px-3 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30">Owner Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section space-y-12">
+      <div class="text-center max-w-3xl mx-auto pt-4 sm:pt-8 space-y-6">
+        <div data-i18n="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+          Built for Egyptian Founders, SMEs & Freelancers
+        </div>
+        <h1 data-i18n-html="heroTitle" class="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+          Launch, Price & Scale Your Business in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-400">Egypt</span> With Proven Systems.
+        </h1>
+        <p data-i18n-html="heroDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Stop guessing your product pricing or burning ad spend on weak copy. MasrLaunch Pro gives you EGP profit calculators, Egyptian Arabic & English ad scripts, 30-day launch calendars, and business audit scorecards — payable easily via <strong class="text-white">InstaPay</strong>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" data-view="calculator" data-i18n="heroCtaCalc" class="px-6 py-3.5 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+            Try Free Calculator
+          </button>
+          <button type="button" data-view="pricing" data-i18n="heroCtaPricing" class="px-6 py-3.5 rounded-xl font-bold text-sm bg-slatebg-800 hover:bg-slatebg-700 text-white border border-slatebg-700 transition">
+            View Plans
+          </button>
+          <button type="button" id="hero-auth-btn" data-i18n="heroCtaAuth" class="px-6 py-3.5 rounded-xl font-bold text-sm bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition">
+            Sign In / Create Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button type="button" data-view="calculator" class="glass-card rounded-2xl p-5 text-start hover:border-emerald-500/50 transition group">
+          <span data-i18n="badgeFree" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-400 mb-3">Free</span>
+          <h3 data-i18n="cardCalcTitle" class="text-base font-bold text-white group-hover:text-emerald-400 transition">EGP Profit Calculator</h3>
+          <p data-i18n="cardCalcDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Factor in COGS, shipping, COD returns, and CPA to know your exact net profit & break-even price.</p>
+        </button>
+
+        <button type="button" data-view="scripts" class="glass-card rounded-2xl p-5 text-start hover:border-indigo-500/50 transition group">
+          <span data-i18n="badgeGrowth" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-500/15 text-indigo-300 mb-3">Growth</span>
+          <h3 data-i18n="cardScriptsTitle" class="text-base font-bold text-white group-hover:text-indigo-300 transition">Ad Copy Generator</h3>
+          <p data-i18n="cardScriptsDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">High-converting Facebook, Instagram & TikTok scripts in Egyptian Arabic & English.</p>
+        </button>
+
+        <button type="button" data-view="calendar" class="glass-card rounded-2xl p-5 text-start hover:border-indigo-500/50 transition group">
+          <span data-i18n="badgeGrowth" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-500/15 text-indigo-300 mb-3">Growth</span>
+          <h3 data-i18n="cardCalTitle" class="text-base font-bold text-white group-hover:text-indigo-300 transition">30-Day Launch Calendar</h3>
+          <p data-i18n="cardCalDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Interactive weekly content & ads checklist with saved progress for your niche.</p>
+        </button>
+
+        <button type="button" data-view="audit" class="glass-card rounded-2xl p-5 text-start hover:border-amber-500/50 transition group">
+          <span data-i18n="badgePro" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/15 text-amber-300 mb-3">Pro</span>
+          <h3 data-i18n="cardAuditTitle" class="text-base font-bold text-white group-hover:text-amber-300 transition">Business Audit Scorecard</h3>
+          <p data-i18n="cardAuditDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Interactive diagnostic scorecard covering offer, margins, funnel, and retention.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. FREE CALCULATOR VIEW -->
+    <section id="view-calculator" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span data-i18n="badgeFree" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-400 mb-2">Free</span>
+          <h2 data-i18n="calcTitle" class="text-2xl sm:text-3xl font-extrabold text-white">EGP Pricing & Break-Even Calculator</h2>
+          <p data-i18n="calcSub" class="text-xs sm:text-sm text-slate-400 mt-1">Adjust the sliders to calculate your true net profit per order and break-even selling price in Egypt.</p>
+        </div>
+        <button type="button" id="btn-recalc" data-i18n="btnRecalc" class="px-4 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-emerald-400 border border-slatebg-700 transition self-start sm:self-auto">
+          Recalculate Numbers
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblPrice" class="text-slate-300 font-medium">Selling Price (EGP)</span>
+              <span id="val-price" class="text-emerald-400 font-bold">550 EGP</span>
+            </div>
+            <input id="calc-price" type="range" min="100" max="5000" step="10" value="550" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblCogs" class="text-slate-300 font-medium">Product COGS (EGP)</span>
+              <span id="val-cogs" class="text-white font-bold">220 EGP</span>
+            </div>
+            <input id="calc-cogs" type="range" min="20" max="3000" step="10" value="220" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblShip" class="text-slate-300 font-medium">Shipping / Packaging (EGP)</span>
+              <span id="val-shipping" class="text-white font-bold">60 EGP</span>
+            </div>
+            <input id="calc-shipping" type="range" min="10" max="300" step="5" value="60" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblCpa" class="text-slate-300 font-medium">Marketing CPA / Order (EGP)</span>
+              <span id="val-cpa" class="text-white font-bold">85 EGP</span>
+            </div>
+            <input id="calc-cpa" type="range" min="0" max="800" step="5" value="85" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblFixed" class="text-slate-300 font-medium">Fixed Monthly Costs (EGP)</span>
+              <span id="val-fixed" class="text-white font-bold">15,000 EGP</span>
+            </div>
+            <input id="calc-fixed" type="range" min="0" max="150000" step="1000" value="15000" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="lblRet" class="text-slate-300 font-medium">Expected Return Rate (%)</span>
+              <span id="val-return" class="text-white font-bold">10%</span>
+            </div>
+            <input id="calc-return" type="range" min="0" max="40" step="1" value="10" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slatebg-950 border border-slatebg-700">
+              <p data-i18n="resNetTitle" class="text-xs text-slate-400">Net Profit Per Order (after returns)</p>
+              <p id="res-unit-profit" class="text-3xl font-extrabold text-emerald-400 mt-1">176 EGP</p>
+              <p id="res-margin" class="text-xs text-slate-300 mt-1">Net Margin: 32.0%</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slatebg-700">
+                <p data-i18n="resBePriceTitle" class="text-[11px] text-slate-400">Break-Even Price</p>
+                <p id="res-be-price" class="text-lg font-extrabold text-white mt-0.5">374 EGP</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slatebg-700">
+                <p data-i18n="resBeUnitsTitle" class="text-[11px] text-slate-400">Break-Even Units / Mo</p>
+                <p id="res-breakeven" class="text-lg font-extrabold text-indigo-300 mt-0.5">86 units</p>
+              </div>
+            </div>
+
+            <!-- Visual Unit Economics Bar -->
+            <div class="space-y-2">
+              <p data-i18n="unitBreakdown" class="text-xs font-semibold text-slate-300">Unit Economics Breakdown (per order)</p>
+              <div class="h-4 w-full rounded-full overflow-hidden flex bg-slatebg-950 border border-slatebg-700">
+                <div id="bar-cogs" class="h-full bg-indigo-500 transition-all" style="width: 40%;"></div>
+                <div id="bar-shipping" class="h-full bg-amber-400 transition-all" style="width: 12%;"></div>
+                <div id="bar-cpa" class="h-full bg-rose-400 transition-all" style="width: 15%;"></div>
+                <div id="bar-profit" class="h-full bg-emerald-500 transition-all" style="width: 33%;"></div>
+              </div>
+              <div class="flex flex-wrap gap-3 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span><span data-i18n="legCogs">COGS</span></span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span data-i18n="legShip">Shipping + Returns</span></span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><span data-i18n="legCpa">Marketing CPA</span></span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span data-i18n="legProfit">Net Profit</span></span>
+              </div>
+            </div>
+
+            <div id="res-health-box" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed">
+              Healthy unit economics! Strong room to scale Meta & TikTok ads across Egypt.
+            </div>
+          </div>
+
+          <button type="button" data-upgrade="growth" data-i18n="calcUpsell" class="w-full py-3 rounded-xl font-bold text-xs bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-lg shadow-indigo-500/20">
+            Unlock Ad Scripts & 30-Day Plan →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GROWTH: AD COPY GENERATOR -->
+    <section id="view-scripts" class="view-section hidden space-y-6">
+      <div>
+        <span data-i18n="badgeGrowth" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-500/15 text-indigo-300 mb-2">Growth</span>
+        <h2 data-i18n="scriptsTitle" class="text-2xl sm:text-3xl font-extrabold text-white">Ad Copy & Script Generator</h2>
+        <p data-i18n="scriptsSub" class="text-xs sm:text-sm text-slate-400 mt-1">Generate Egyptian Arabic & English ad scripts using PAS, AIDA, and Hook-Story-Offer.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div>
+            <label data-i18n="lblAdProduct" class="block text-xs font-medium text-slate-300 mb-1">Product / Service Name</label>
+            <input id="ad-product" type="text" placeholder="e.g., NileWear Heavy Hoodie" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblAdAudience" class="block text-xs font-medium text-slate-300 mb-1">Target Audience</label>
+            <input id="ad-audience" type="text" placeholder="e.g., University students in Cairo" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblAdOffer" class="block text-xs font-medium text-slate-300 mb-1">Main Offer / Hook</label>
+            <input id="ad-offer" type="text" placeholder="e.g., 20% off + Free Shipping on 2 pieces" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label data-i18n="lblAdFw" class="block text-xs font-medium text-slate-300 mb-1">Framework</label>
+              <select id="ad-framework" class="w-full px-3 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                <option value="PAS">PAS</option>
+                <option value="AIDA">AIDA</option>
+                <option value="HSO">Hook-Story-Offer</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="lblAdLang" class="block text-xs font-medium text-slate-300 mb-1">Script Language</label>
+              <select id="ad-lang" class="w-full px-3 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                <option value="ar">Egyptian Arabic</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btn-generate-ad" data-i18n="btnGenAd" class="w-full py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+            Generate High-Converting Ad Script
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 data-i18n="adOutTitle" class="text-sm font-bold text-white">Generated Ad Output</h3>
+            <button type="button" id="btn-copy-ad" data-i18n="btnCopyScript" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slatebg-800 hover:bg-slatebg-700 text-emerald-400 border border-slatebg-700 transition">
+              Copy Script
+            </button>
+          </div>
+          <div id="ad-output" class="flex-1 min-h-[240px] p-4 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-slate-200 whitespace-pre-wrap leading-relaxed rtl-text">اضغط "توليد سكريبت الإعلان" للحصول على إعلان جاهز بالعامية المصرية أو الإنجليزي.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GROWTH: 30-DAY CALENDAR -->
+    <section id="view-calendar" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="badgeGrowth" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-500/15 text-indigo-300 mb-2">Growth</span>
+          <h2 data-i18n="calTitle" class="text-2xl sm:text-3xl font-extrabold text-white">30-Day Launch & Marketing Calendar</h2>
+          <p data-i18n="calSub" class="text-xs sm:text-sm text-slate-400 mt-1">Interactive checklist — progress saves automatically.</p>
+        </div>
+        <select id="cal-niche" class="px-4 py-2.5 rounded-xl bg-slatebg-800 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+          <option value="ecommerce">E-Commerce / Clothing Brand</option>
+          <option value="cafe">Cafe / Restaurant</option>
+          <option value="agency">Freelancer / Marketing Agency</option>
+          <option value="coaching">Coaching / Digital Course</option>
+        </select>
+      </div>
+      <div id="cal-output" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 5. PRO: BUSINESS AUDIT SCORECARD -->
+    <section id="view-audit" class="view-section hidden space-y-6">
+      <div>
+        <span data-i18n="badgePro" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/15 text-amber-300 mb-2">Pro</span>
+        <h2 data-i18n="auditTitle" class="text-2xl sm:text-3xl font-extrabold text-white">Interactive Business & Offer Audit</h2>
+        <p data-i18n="auditSub" class="text-xs sm:text-sm text-slate-400 mt-1">Score your business across 4 pillars to get prioritized growth recommendations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="audQ1" class="text-slate-200 font-medium">1. Offer Clarity & Differentiation</span>
+              <span id="aud-val-1" class="text-emerald-400 font-bold">6/10</span>
+            </div>
+            <input id="aud-1" type="range" min="1" max="10" value="6" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="audQ2" class="text-slate-200 font-medium">2. Pricing & Profit Margin Health</span>
+              <span id="aud-val-2" class="text-emerald-400 font-bold">5/10</span>
+            </div>
+            <input id="aud-2" type="range" min="1" max="10" value="5" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="audQ3" class="text-slate-200 font-medium">3. Paid Ads & Lead Generation Funnel</span>
+              <span id="aud-val-3" class="text-emerald-400 font-bold">5/10</span>
+            </div>
+            <input id="aud-3" type="range" min="1" max="10" value="5" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span data-i18n="audQ4" class="text-slate-200 font-medium">4. Follow-Up, WhatsApp Sales & Retention</span>
+              <span id="aud-val-4" class="text-emerald-400 font-bold">4/10</span>
+            </div>
+            <input id="aud-4" type="range" min="1" max="10" value="4" class="w-full" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="p-4 rounded-xl bg-slatebg-950 border border-slatebg-700 text-center">
+            <p data-i18n="audScoreTitle" class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Your Growth Score</p>
+            <p id="aud-score" class="text-4xl font-extrabold text-white mt-1">50<span class="text-xl text-slate-500">/100</span></p>
+            <p id="aud-grade" class="text-xs font-bold text-amber-300 mt-1">Stage: Early Traction — Leaky Funnel</p>
+          </div>
+          <div>
+            <h3 data-i18n="audRecsTitle" class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Priority Action Plan</h3>
+            <ul id="aud-recs" class="space-y-2 text-xs text-slate-200"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRICING VIEW -->
+    <section id="view-pricing" class="view-section hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span data-i18n="pricingBadge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-emerald-500/15 text-emerald-400">Simple EGP Membership</span>
+        <h2 data-i18n="pricingTitle" class="text-3xl font-extrabold text-white">Pay Easily via InstaPay. Unlock Fast.</h2>
+        <p data-i18n="pricingSub" class="text-sm text-slate-400">No credit cards needed. Choose your plan, transfer via InstaPay, and start scaling today.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <!-- Starter -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <h3 data-i18n="planFreeName" class="text-lg font-bold text-white">Starter</h3>
+            <p data-i18n="planFreeDesc" class="text-xs text-slate-400 mt-1">Test your product margins in EGP.</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-white">0</span>
+              <span data-i18n="perMonth" class="text-xs text-slate-400">EGP / month</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span data-i18n="featCalc">EGP Pricing & Break-Even Calculator</span></li>
+            </ul>
+          </div>
+          <button type="button" data-view="calculator" data-i18n="btnUseFree" class="w-full py-3 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-white border border-slatebg-700 transition">
+            Use Free Calculator
+          </button>
+        </div>
+
+        <!-- Growth Premium -->
+        <div class="glass-card rounded-2xl p-6 border-emerald-500/50 relative flex flex-col justify-between space-y-6 shadow-xl shadow-emerald-500/10">
+          <span data-i18n="badgePopular" class="absolute -top-3 start-6 px-3 py-0.5 rounded-full bg-emerald-500 text-slatebg-950 text-[10px] font-extrabold uppercase">Popular</span>
+          <div>
+            <h3 data-i18n="planGrowthName" class="text-lg font-bold text-white">Growth Premium</h3>
+            <p data-i18n="planGrowthDesc" class="text-xs text-slate-400 mt-1">For founders running ads & growing sales.</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-emerald-400">250</span>
+              <span data-i18n="perMonth" class="text-xs text-slate-400">EGP / month</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span data-i18n="featInStarter">Everything in Starter</span></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span data-i18n="featScripts">Ad Copy & Script Generator</span></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span data-i18n="featCal">30-Day Launch Calendar</span></li>
+            </ul>
+          </div>
+          <button type="button" data-upgrade="growth" data-i18n="btnUpGrowth" class="w-full py-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+            Upgrade to Growth (250 EGP)
+          </button>
+        </div>
+
+        <!-- Founder Pro -->
+        <div class="glass-card rounded-2xl p-6 border-indigo-500/40 flex flex-col justify-between space-y-6">
+          <div>
+            <h3 data-i18n="planProName" class="text-lg font-bold text-white">Founder Pro</h3>
+            <p data-i18n="planProDesc" class="text-xs text-slate-400 mt-1">Full system + interactive offer audit.</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-indigo-300">500</span>
+              <span data-i18n="perMonth" class="text-xs text-slate-400">EGP / month</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-indigo-400">✓</span><span data-i18n="featInGrowth">Everything in Growth Premium</span></li>
+              <li class="flex items-center gap-2"><span class="text-indigo-400">✓</span><span data-i18n="featAudit">Business Audit Scorecard</span></li>
+              <li class="flex items-center gap-2"><span class="text-indigo-400">✓</span><span data-i18n="featSupport">Priority support via email</span></li>
+            </ul>
+          </div>
+          <button type="button" data-upgrade="pro" data-i18n="btnUpPro" class="w-full py-3 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-lg shadow-indigo-500/20">
+            Upgrade to Pro (500 EGP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OWNER ADMIN PANEL -->
+    <section id="view-admin" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="adminSub" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/15 text-amber-300 mb-2">Owner Admin Panel</span>
+          <h2 data-i18n="adminTitle" class="text-2xl sm:text-3xl font-extrabold text-white">Revenue & InstaPay Verification</h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="btn-clear-demo" data-i18n="btnClearDemo" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 transition">Clear Demo Data</button>
+          <button type="button" id="btn-refresh-admin" data-i18n="btnRefresh" class="px-4 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-white border border-slatebg-700 transition">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Clean Metric Cards (No 4,000 EGP Goal) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <p data-i18n="revTotal" class="text-xs text-slate-400">Total Revenue</p>
+          <p id="adm-rev-total" class="text-2xl font-extrabold text-emerald-400 mt-1">0 EGP</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <p data-i18n="statPaid" class="text-xs text-slate-400">Active Paid Members</p>
+          <p id="adm-stat-paid" class="text-2xl font-extrabold text-indigo-300 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <p data-i18n="statPending" class="text-xs text-slate-400">Pending Requests</p>
+          <p id="adm-stat-pending" class="text-2xl font-extrabold text-amber-300 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <p data-i18n="statUsers" class="text-xs text-slate-400">Total Registered Users</p>
+          <p id="adm-stat-users" class="text-2xl font-extrabold text-white mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Pending InstaPay Queue -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 data-i18n="pendingQueue" class="text-base font-extrabold text-white">Pending InstaPay Payments Queue</h3>
+        <div id="adm-pending-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Member Directory -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 data-i18n="memberDir" class="text-base font-extrabold text-white">Member Directory</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead>
+              <tr class="text-xs uppercase text-slate-400 border-b border-slatebg-700">
+                <th data-i18n="thUser" class="py-2.5 pe-4 text-start">User</th>
+                <th data-i18n="thTier" class="py-2.5 pe-4 text-start">Current Tier</th>
+                <th data-i18n="thSetTier" class="py-2.5 text-end">Set Tier</th>
+              </tr>
+            </thead>
+            <tbody id="adm-users-table" class="divide-y divide-slatebg-700/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dynamic Payment Settings -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 data-i18n="paySettings" class="text-base font-extrabold text-white">InstaPay Payment Settings</h3>
+          <p data-i18n="paySettingsSub" class="text-xs text-slate-400">Changes reflect immediately inside the checkout modal.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label data-i18n="lblSetIpa" class="block text-xs font-medium text-slate-300 mb-1">InstaPay Handle</label>
+            <input id="set-ipa" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white font-mono focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblSetLink" class="block text-xs font-medium text-slate-300 mb-1">Direct InstaPay Link</label>
+            <input id="set-link" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white font-mono focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblSetPhone" class="block text-xs font-medium text-slate-300 mb-1">Phone Number</label>
+            <input id="set-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white font-mono focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblSetWa" class="block text-xs font-medium text-slate-300 mb-1">WhatsApp Number</label>
+            <input id="set-wa" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white font-mono focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <button type="button" id="btn-save-settings" data-i18n="btnSaveSettings" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+          Save Payment Settings
+        </button>
+      </div>
+
+      <!-- Real Email OTP (EmailJS) Settings -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border border-indigo-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="ejsCardTitle" class="text-base font-extrabold text-white">Real Email OTP (EmailJS)</h3>
+            <p data-i18n="ejsCardSub" class="text-xs text-slate-400">Send real 6-digit verification codes to new users' email inboxes.</p>
+          </div>
+          <span id="ejs-status-badge" class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Not Configured</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label data-i18n="lblEjsService" class="block text-xs font-medium text-slate-300 mb-1">EmailJS Service ID</label>
+            <input id="set-ejs-service" type="text" placeholder="service_xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white font-mono focus:border-indigo-500 focus:outline-none" />
+          </div>
+      <!-- Verification Codes Manager (Manual Owner-Issued Codes) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border border-indigo-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 data-i18n="codesCardTitle" class="text-base font-extrabold text-white">Verification Codes Manager</h3>
+            <p data-i18n="codesCardSub" class="text-xs text-slate-400">Single-use 6-digit codes issued manually to approve new accounts.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="codes-stats-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">20 Available</span>
+            <button type="button" id="btn-copy-all-codes" data-i18n="btnCopyAllCodes" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 transition">
+              Copy All Available Codes
+            </button>
+            <button type="button" id="btn-gen-code" data-i18n="btnGenCode" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-lg shadow-indigo-500/20">
+              + Generate New Code
+            </button>
+          </div>
+        </div>
+        <div id="adm-codes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slatebg-700/80 bg-slatebg-950/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p data-i18n-html="footerCopy">© 2026 <strong class="text-white">MasrLaunch Pro</strong> — Built for Egyptian Entrepreneurs & SMEs.</p>
+      <p>
+        <span data-i18n="footerHelp">Need help? Email</span>
+        <a href="mailto:omar.tamer2522@gmail.com" class="text-emerald-400 hover:underline font-semibold">omar.tamer2522@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= INSTAPAY PAYMENT MODAL ================= -->
+  <div id="instapay-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slatebg-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 border border-emerald-500/30 relative my-8">
+      <button type="button" id="ip-close-btn" class="absolute top-4 end-4 text-slate-400 hover:text-white text-2xl leading-none" aria-label="Close">×</button>
+      <div data-i18n="ipBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase mb-2">
+        InstaPay Checkout
+      </div>
+      <h2 id="ip-modal-title" class="text-xl font-extrabold text-white">Upgrade to Growth Premium</h2>
+      <p data-i18n="ipSub" class="text-xs text-slate-400 mt-1">Pay via InstaPay below, then submit your transfer details so we can unlock your account.</p>
+
+      <div class="mt-4 p-4 rounded-xl bg-slatebg-950 border border-emerald-500/30 space-y-3">
+        <a id="ip-direct-link" href="https://ipn.eg/S/omartameralbadry/instapay/02OsiL" target="_blank" rel="noopener noreferrer"
+           class="w-full py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+          <span data-i18n="btnPayNow">Pay Now via InstaPay</span>
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </a>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slatebg-700/70 gap-2">
+          <div class="min-w-0">
+            <p data-i18n="lblIpHandle" class="text-[10px] uppercase tracking-wider text-slate-400">InstaPay Handle</p>
+            <p id="ip-display-ipa" class="text-sm font-mono font-bold text-emerald-400 truncate">omartameralbadry@instapay</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" id="btn-copy-handle" data-i18n="btnCopyHandle" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition">
+              Copy Handle
+            </button>
+            <button type="button" id="btn-copy-link" data-i18n="btnCopyLink" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 transition">
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span><span data-i18n="lblPhone">Phone</span>: <strong id="ip-display-phone" class="text-slate-200 font-mono">010XXXXXXXX</strong></span>
+          <span><span data-i18n="lblAmountDue">Amount Due</span>: <strong id="ip-display-amount" class="text-emerald-400">250 EGP</strong></span>
+        </div>
+      </div>
+
+      <form id="instapay-form" class="mt-4 space-y-3">
+        <div>
+          <label data-i18n="lblSelPlan" class="block text-xs font-medium text-slate-300 mb-1">Selected Plan</label>
+          <select id="ip-plan-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            <option value="growth">Growth Premium (250 EGP / mo)</option>
+            <option value="pro">Founder Pro (500 EGP / mo)</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblSender" class="block text-xs font-medium text-slate-300 mb-1">Your InstaPay Handle, Phone, or Name *</label>
+          <input id="ip-sender" type="text" required placeholder="e.g., ahmed@instapay or 01012345678" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="lblRef" class="block text-xs font-medium text-slate-300 mb-1">Note / Reference (Optional)</label>
+          <input id="ip-ref" type="text" placeholder="e.g., IPN-123456" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <button type="submit" data-i18n="btnSubmitPay" class="w-full py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+          Submit Payment for Verification
+        </button>
+      </form>
+
+      <p class="text-[11px] text-slate-400 text-center mt-4">
+        <span data-i18n="footerHelp">Need help? Email</span>
+        <a href="mailto:omar.tamer2522@gmail.com" class="text-emerald-400 hover:underline font-semibold">omar.tamer2522@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= AUTH MODAL (LOGIN / SIGN UP / 2-STEP OTP) ================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slatebg-950/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-slatebg-700 relative my-8">
+      <button type="button" id="auth-close-btn" class="absolute top-4 end-4 text-slate-400 hover:text-white text-2xl leading-none" aria-label="Close">×</button>
+      <h2 id="auth-title" class="text-xl font-extrabold text-white">Sign In to MasrLaunch Pro</h2>
+      <p data-i18n="authSub" class="text-xs text-slate-400 mt-1">Fast, reliable local login — zero setup required.</p>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 p-1 rounded-xl bg-slatebg-950 border border-slatebg-700 mt-4">
+        <button type="button" id="auth-tab-login" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slatebg-950 transition">Sign In</button>
+        <button type="button" id="auth-tab-signup" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-300 transition">Create Account</button>
+      </div>
+
+      <!-- Inline Error Box -->
+      <div id="auth-error" class="hidden mt-3 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-xs text-red-200 leading-relaxed"></div>
+
+      <!-- Step 1: Login / Sign Up Form -->
+      <form id="auth-form" class="mt-4 space-y-3.5">
+        <div id="auth-name-wrap" class="hidden">
+          <label data-i18n="lblFullName" class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+          <input id="auth-name" type="text" placeholder="e.g., Ahmed Hassan" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="lblEmail" class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="lblPassword" class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slatebg-950 border border-slatebg-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+      <!-- Step 2: Manual Owner-Issued Verification Code Form -->
+      <form id="auth-otp-form" class="hidden mt-4 space-y-3.5">
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed">
+          <span data-i18n="otpManualDesc">To activate your account, request your personal 6-digit verification code from the owner at omar.tamer2522@gmail.com. Once you receive it, enter it below.</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a id="btn-mailto-owner" href="mailto:omar.tamer2522@gmail.com"
+             class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs bg-indigo-500 hover:bg-indigo-400 text-white transition shadow-lg shadow-indigo-500/20 text-center">
+            <span data-i18n="btnSendOwnerReq">Send Request to Owner Email</span>
+          </a>
+          <button type="button" id="btn-copy-owner-email" data-i18n="btnCopyOwnerEmail"
+                  class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slatebg-800 hover:bg-slatebg-700 text-emerald-400 border border-slatebg-700 transition shrink-0">
+            Copy Email
+          </button>
+        </div>
+
+        <div>
+          <label data-i18n="lblOtpCode" class="block text-xs font-medium text-slate-300 mb-1">6-Digit Verification Code</label>
+          <input id="auth-otp-input" type="text" inputmode="numeric" maxlength="6" required placeholder="000000"
+                 class="w-full px-3.5 py-3 rounded-xl bg-slatebg-950 border border-slatebg-700 text-center text-2xl font-mono font-extrabold tracking-[0.35em] text-emerald-400 focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <button type="submit" id="btn-verify-otp" data-i18n="btnVerifyCreate" class="w-full py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition shadow-lg shadow-emerald-500/20">
+          Verify & Create Account
+        </button>
+        <button type="button" id="btn-back-otp" data-i18n="btnBackOtp" class="w-full py-2 rounded-xl text-xs font-semibold bg-slatebg-800 hover:bg-slatebg-700 text-slate-300 border border-slatebg-700 transition">
+          Back
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const OWNER_EMAIL = "omar.tamer2522@gmail.com";
+      const OWNER_PASS = "Albadry2007@";
+
+      const DEFAULT_SETTINGS = {
+        ipa: "omartameralbadry@instapay",
+        link: "https://ipn.eg/S/omartameralbadry/instapay/02OsiL",
+        phone: "010XXXXXXXX",
+        whatsapp: "2010XXXXXXXX"
+      };
+
+      const PRE_SEEDED_CODES = [
+        "482913", "739104", "158267", "904318", "627495",
+        "315842", "864209", "573916", "249681", "781350",
+        "496027", "138594", "652783", "920415", "387624",
+        "814930", "562178", "209846", "745312", "631098"
+      ];
+
+      const KEYS = {
+        USERS: "masrlaunch_users",
+        SESSION: "masrlaunch_session",
+        PAYMENTS: "masrlaunch_payments",
+        SETTINGS: "masrlaunch_settings",
+        INVITE_CODES: "masrlaunch_invite_codes",
+        USED_CODES_REGISTRY: "masrlaunch_used_codes_registry",
+        CALENDAR: "masrlaunch_calendar_checks",
+        LANG: "masrlaunch_lang"
+      };
+
+      // Resilient storage with in-memory fallback
+      const memStore = {};
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) { memStore[key] = String(val); }
+      }
+      function safeRemove(key) {
+        try { localStorage.removeItem(key); } catch (e) { delete memStore[key]; }
+      }
+      function readJSON(key, fallback) {
+        try {
+          const raw = safeGet(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeJSON(key, value) {
+        try {
+          safeSet(key, JSON.stringify(value));
+        } catch (e) {
+          memStore[key] = JSON.stringify(value);
+        }
+      }
+
+      // Seed initial state once
+      function seedData() {
+        if (!safeGet(KEYS.SETTINGS)) {
+          writeJSON(KEYS.SETTINGS, DEFAULT_SETTINGS);
+        }
+        const existingUsers = readJSON(KEYS.USERS, null);
+        if (!existingUsers || !Array.isArray(existingUsers)) {
+          writeJSON(KEYS.USERS, [
+            { id: "u-owner", name: "Omar Tamer", email: OWNER_EMAIL, password: OWNER_PASS, tier: "pro", verified: true, usedCodes: [], isDemo: false },
+            { id: "u-demo-1", name: "Karim Nabil", email: "karim@cairobrew.eg", password: "password123", tier: "growth", verified: true, usedCodes: [], isDemo: true },
+            { id: "u-demo-2", name: "Youssef El-Sayed", email: "youssef@nilewear.eg", password: "password123", tier: "pro", verified: true, usedCodes: [], isDemo: true },
+            { id: "u-demo-3", name: "Salma Mansour", email: "salma@zayedstyle.eg", password: "password123", tier: "free", verified: true, usedCodes: [], isDemo: true }
+          ]);
+        } else {
+          const normalizedUsers = existingUsers.map((u) => ({
+            ...u,
+            usedCodes: Array.isArray(u.usedCodes) ? u.usedCodes : []
+          }));
+          const idx = normalizedUsers.findIndex((u) => u && u.email && u.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+          if (idx >= 0) {
+            normalizedUsers[idx].password = OWNER_PASS;
+            normalizedUsers[idx].tier = "pro";
+            normalizedUsers[idx].verified = true;
+          } else {
+            normalizedUsers.unshift({ id: "u-owner", name: "Omar Tamer", email: OWNER_EMAIL, password: OWNER_PASS, tier: "pro", verified: true, usedCodes: [], isDemo: false });
+          }
+          writeJSON(KEYS.USERS, normalizedUsers);
+        }
+        if (!safeGet(KEYS.PAYMENTS)) {
+          writeJSON(KEYS.PAYMENTS, [
+            { id: "p-demo-1", userId: "u-demo-1", name: "Karim Nabil", email: "karim@cairobrew.eg", plan: "growth", amount: 250, sender: "karim@instapay", reference: "IPN-441029", status: "approved", isDemo: true },
+            { id: "p-demo-2", userId: "u-demo-2", name: "Youssef El-Sayed", email: "youssef@nilewear.eg", plan: "pro", amount: 500, sender: "01099887766", reference: "IPN-778210", status: "approved", isDemo: true },
+            { id: "p-demo-3", userId: "u-demo-3", name: "Salma Mansour", email: "salma@zayedstyle.eg", plan: "growth", amount: 250, sender: "salma@instapay", reference: "IPN-902184", status: "pending", isDemo: true }
+          ]);
+        }
+        if (!safeGet(KEYS.INVITE_CODES)) {
+          const now = new Date().toISOString();
+          writeJSON(KEYS.INVITE_CODES, PRE_SEEDED_CODES.map((code) => ({
+            code,
+            used: false,
+            usedBy: null,
+            usedAt: null,
+            createdAt: now
+          })));
+        }
+        if (!safeGet(KEYS.USED_CODES_REGISTRY)) {
+          writeJSON(KEYS.USED_CODES_REGISTRY, []);
+        }
+      }
+
+      const getUsers = () => readJSON(KEYS.USERS, []);
+      const getPayments = () => readJSON(KEYS.PAYMENTS, []);
+      const getSettings = () => ({ ...DEFAULT_SETTINGS, ...readJSON(KEYS.SETTINGS, {}) });
+      const getInviteCodes = () => readJSON(KEYS.INVITE_CODES, []);
+      const getUsedCodesRegistry = () => {
+        const reg = readJSON(KEYS.USED_CODES_REGISTRY, []);
+        return Array.isArray(reg) ? reg : [];
+      };
+      const normalizeCode = (raw) => String(raw || "").replace(/\D/g, "").trim();
+      const getSessionUser = () => {
+        const s = readJSON(KEYS.SESSION, null);
+        if (!s || !s.email) return null;
+        return getUsers().find((u) => u.email.toLowerCase() === s.email.toLowerCase()) || null;
+      };
+      const isOwner = (user) => Boolean(user && user.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+
+      // App State
+      let authMode = "login";
+      let currentLang = safeGet(KEYS.LANG) === "ar" ? "ar" : "en";
+      let pendingSignup = null;
+
+      // Full Bilingual Dictionary (English / Arabic)
+      const I18N = {
+        en: {
+          toggleBtn: "عربي",
+          brandSub: "Egypt Business & Marketing Hub",
+          navHome: "Home",
+          navCalc: "Calculator",
+          navScripts: "Ad Scripts",
+          navCal: "30-Day Plan",
+          navAudit: "Audit",
+          navPricing: "Pricing",
+          navAdmin: "Owner Admin",
+          signIn: "Sign In",
+          signOut: "Sign Out",
+          createAccount: "Create Account",
+          heroBadge: "Built for Egyptian Founders, SMEs & Freelancers",
+          heroTitle: 'Launch, Price & Scale Your Business in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-400">Egypt</span> With Proven Systems.',
+          heroDesc: 'Stop guessing your product pricing or burning ad spend on weak copy. MasrLaunch Pro gives you EGP profit calculators, Egyptian Arabic & English ad scripts, 30-day launch calendars, and business audit scorecards — payable easily via <strong class="text-white">InstaPay</strong>.',
+          heroCtaCalc: "Try Free Calculator",
+          heroCtaPricing: "View Plans",
+          heroCtaAuth: "Sign In / Create Account",
+          badgeFree: "Free",
+          badgeGrowth: "Growth",
+          badgePro: "Pro",
+          badgePopular: "Popular",
+          cardCalcTitle: "EGP Profit Calculator",
+          cardCalcDesc: "Factor in COGS, shipping, COD returns, and CPA to know your exact net profit & break-even price.",
+          cardScriptsTitle: "Ad Copy Generator",
+          cardScriptsDesc: "High-converting Facebook, Instagram & TikTok scripts in Egyptian Arabic & English.",
+          cardCalTitle: "30-Day Launch Calendar",
+          cardCalDesc: "Interactive weekly content & ads checklist with saved progress for your niche.",
+          cardAuditTitle: "Business Audit Scorecard",
+          cardAuditDesc: "Interactive diagnostic scorecard covering offer, margins, funnel, and retention.",
+          calcTitle: "EGP Pricing & Break-Even Calculator",
+          calcSub: "Adjust the sliders to calculate your true net profit per order and break-even selling price in Egypt.",
+          lblPrice: "Selling Price (EGP)",
+          lblCogs: "Product COGS (EGP)",
+          lblShip: "Shipping / Packaging (EGP)",
+          lblCpa: "Marketing CPA / Order (EGP)",
+          lblFixed: "Fixed Monthly Costs (EGP)",
+          lblRet: "Expected Return Rate (%)",
+          btnRecalc: "Recalculate Numbers",
+          unitBreakdown: "Unit Economics Breakdown (per order)",
+          legCogs: "COGS",
+          legShip: "Shipping + Returns",
+          legCpa: "Marketing CPA",
+          legProfit: "Net Profit",
+          resNetTitle: "Net Profit Per Order (after returns)",
+          resBePriceTitle: "Break-Even Price",
+          resBeUnitsTitle: "Break-Even Units / Mo",
+          calcUpsell: "Unlock Ad Scripts & 30-Day Plan →",
+          scriptsTitle: "Ad Copy & Script Generator",
+          scriptsSub: "Generate Egyptian Arabic & English ad scripts using PAS, AIDA, and Hook-Story-Offer.",
+          lblAdProduct: "Product / Service Name",
+          lblAdAudience: "Target Audience",
+          lblAdOffer: "Main Offer / Hook",
+          lblAdFw: "Framework",
+          lblAdLang: "Script Language",
+          btnGenAd: "Generate High-Converting Ad Script",
+          adOutTitle: "Generated Ad Output",
+          btnCopyScript: "Copy Script",
+          calTitle: "30-Day Launch & Marketing Calendar",
+          calSub: "Interactive checklist — progress saves automatically.",
+          auditTitle: "Interactive Business & Offer Audit",
+          auditSub: "Score your business across 4 pillars to get prioritized growth recommendations.",
+          audQ1: "1. Offer Clarity & Differentiation",
+          audQ2: "2. Pricing & Profit Margin Health",
+          audQ3: "3. Paid Ads & Lead Generation Funnel",
+          audQ4: "4. Follow-Up, WhatsApp Sales & Retention",
+          audScoreTitle: "Your Growth Score",
+          audRecsTitle: "Priority Action Plan",
+          pricingBadge: "Simple EGP Membership",
+          pricingTitle: "Pay Easily via InstaPay. Unlock Fast.",
+          pricingSub: "No credit cards needed. Choose your plan, transfer via InstaPay, and start scaling today.",
+          planFreeName: "Starter",
+          planFreeDesc: "Test your product margins in EGP.",
+          planGrowthName: "Growth Premium",
+          planGrowthDesc: "For founders running ads & growing sales.",
+          planProName: "Founder Pro",
+          planProDesc: "Full system + interactive offer audit.",
+          perMonth: "EGP / month",
+          featCalc: "EGP Pricing & Break-Even Calculator",
+          featScripts: "Ad Copy & Script Generator",
+          featCal: "30-Day Launch Calendar",
+          featAudit: "Business Audit Scorecard",
+          featInStarter: "Everything in Starter",
+          featInGrowth: "Everything in Growth Premium",
+          featSupport: "Priority support via email",
+          btnUseFree: "Use Free Calculator",
+          btnUpGrowth: "Upgrade to Growth (250 EGP)",
+          btnUpPro: "Upgrade to Pro (500 EGP)",
+          adminSub: "Owner Admin Panel",
+          adminTitle: "Revenue & InstaPay Verification",
+          btnClearDemo: "Clear Demo Data",
+          btnRefresh: "Refresh",
+          revTotal: "Total Revenue",
+          statPaid: "Active Paid Members",
+          statPending: "Pending Requests",
+          statUsers: "Total Registered Users",
+          pendingQueue: "Pending InstaPay Payments Queue",
+          memberDir: "Member Directory",
+          thUser: "User",
+          thTier: "Current Tier",
+          thSetTier: "Set Tier",
+          paySettings: "InstaPay Payment Settings",
+          paySettingsSub: "Changes reflect immediately inside the checkout modal.",
+          lblSetIpa: "InstaPay Handle",
+          lblSetLink: "Direct InstaPay Link",
+          lblSetPhone: "Phone Number",
+          lblSetWa: "WhatsApp Number",
+          btnSaveSettings: "Save Payment Settings",
+          footerCopy: '© 2026 <strong class="text-white">MasrLaunch Pro</strong> — Built for Egyptian Entrepreneurs & SMEs.',
+          footerHelp: "Need help? Email",
+          helpBtn: "Need Help?",
+          authSub: "Fast, reliable local login — zero setup required.",
+          lblFullName: "Full Name",
+          lblEmail: "Email Address",
+          lblPassword: "Password",
+          ipBadge: "InstaPay Checkout",
+          ipSub: "Pay via InstaPay below, then submit your transfer details so we can unlock your account.",
+          btnPayNow: "Pay Now via InstaPay",
+          lblIpHandle: "InstaPay Handle",
+          btnCopyHandle: "Copy Handle",
+          btnCopyLink: "Copy Link",
+          lblPhone: "Phone",
+          lblAmountDue: "Amount Due",
+          lblSelPlan: "Selected Plan",
+          lblSender: "Your InstaPay Handle, Phone, or Name *",
+          lblRef: "Note / Reference (Optional)",
+          btnSubmitPay: "Submit Payment for Verification",
+          otpManualDesc: "To activate your account, request your personal 6-digit verification code from the owner at omar.tamer2522@gmail.com. Once you receive it, enter it below.",
+          btnSendOwnerReq: "Send Request to Owner Email",
+          btnCopyOwnerEmail: "Copy Email",
+          lblOtpCode: "6-Digit Verification Code",
+          btnVerifyCreate: "Verify & Create Account",
+          btnBackOtp: "Back",
+          codesCardTitle: "Verification Codes Manager",
+          codesCardSub: "Single-use 6-digit codes issued manually to approve new accounts.",
+          btnCopyAllCodes: "Copy All Available Codes",
+          btnGenCode: "+ Generate New Code"
+        },
+        ar: {
+          toggleBtn: "English",
+          brandSub: "منصة البيزنس والتسويق في مصر",
+          navHome: "الرئيسية",
+          navCalc: "الحاسبة",
+          navScripts: "سكريبتات إعلانات",
+          navCal: "خطة ٣٠ يوم",
+          navAudit: "تقييم البيزنس",
+          navPricing: "الباقات",
+          navAdmin: "لوحة المالك",
+          signIn: "تسجيل الدخول",
+          signOut: "خروج",
+          createAccount: "إنشاء حساب",
+          heroBadge: "مصمم لرواد الأعمال وأصحاب البراندات في مصر",
+          heroTitle: 'ابدأ، سعّر وكبّر مشروعك في <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-400">مصر</span> بخطط وأدوات مجربة.',
+          heroDesc: 'بطّل تسعّر منتجاتك بالتخمين أو تحرق ميزانية إعلاناتك. منصة MasrLaunch Pro بتديك حاسبة أرباح بالمصري، سكريبتات إعلانات بالعامية المصرية والإنجليزي، خطة إطلاق ٣٠ يوم، وتقييم شامل لمشروعك — والدفع بسهولة عبر <strong class="text-white">InstaPay</strong>.',
+          heroCtaCalc: "جرب الحاسبة المجانية",
+          heroCtaPricing: "عرض الباقات",
+          heroCtaAuth: "دخول / إنشاء حساب",
+          badgeFree: "مجاني",
+          badgeGrowth: "Growth",
+          badgePro: "Pro",
+          badgePopular: "الأكثر طلباً",
+          cardCalcTitle: "حاسبة الأرباح والتسعير",
+          cardCalcDesc: "احسب التكلفة والشحن والمرتجعات والإعلانات عشان تعرف صافي ربحك ونقطة التعادل بالظبط.",
+          cardScriptsTitle: "مولد سكريبتات الإعلانات",
+          cardScriptsDesc: "إعلانات فيسبوك وإنستجرام وتيك توك جاهزة بالعامية المصرية والإنجليزي.",
+          cardCalTitle: "خطة إطلاق ٣٠ يوم",
+          cardCalDesc: "قائمة مهام أسبوعية تفاعلية للمحتوى والإعلانات مع حفظ تلقائي لتقدمك.",
+          cardAuditTitle: "تقييم المشروع والعرض",
+          cardAuditDesc: "أداة تقييم تفاعلية تغطي العرض والتسعير والإعلانات والمبيعات.",
+          calcTitle: "حاسبة التسعير ونقطة التعادل (بالجنيه)",
+          calcSub: "حرّك المؤشرات عشان تعرف صافي ربحك الحقيقي في كل أوردر وأقل سعر بيع عشان متخسرش.",
+          lblPrice: "سعر البيع (جنيه)",
+          lblCogs: "تكلفة المنتج (جنيه)",
+          lblShip: "الشحن والتغليف (جنيه)",
+          lblCpa: "تكلفة الإعلان للأوردر (جنيه)",
+          lblFixed: "المصاريف الثابتة شهرياً (جنيه)",
+          lblRet: "نسبة المرتجعات المتوقعة (%)",
+          btnRecalc: "إعادة الحساب",
+          unitBreakdown: "توزيع تكاليف الأوردر الواحد",
+          legCogs: "تكلفة المنتج",
+          legShip: "الشحن والمرتجعات",
+          legCpa: "تكلفة الإعلان",
+          legProfit: "صافي الربح",
+          resNetTitle: "صافي الربح للأوردر (بعد المرتجعات)",
+          resBePriceTitle: "سعر التعادل",
+          resBeUnitsTitle: "عدد الأوردرات للتعادل / شهر",
+          calcUpsell: "افتح سكريبتات الإعلانات وخطة ٣٠ يوم ←",
+          scriptsTitle: "مولد سكريبتات الإعلانات",
+          scriptsSub: "اكتب إعلانات بالعامية المصرية أو الإنجليزي باستخدام PAS و AIDA و Hook-Story-Offer.",
+          lblAdProduct: "اسم المنتج / الخدمة",
+          lblAdAudience: "الجمهور المستهدف",
+          lblAdOffer: "العرض الرئيسي",
+          lblAdFw: "الاستراتيجية",
+          lblAdLang: "لغة الإعلان",
+          btnGenAd: "توليد سكريبت الإعلان",
+          adOutTitle: "الإعلان الجاهز",
+          btnCopyScript: "نسخ السكريبت",
+          calTitle: "خطة التسويق والإطلاق لـ ٣٠ يوم",
+          calSub: "قائمة مهام تفاعلية — يتم حفظ تقدمك تلقائياً.",
+          auditTitle: "التقييم التفاعلي للمشروع والعرض",
+          auditSub: "قيّم مشروعك عبر ٤ محاور عشان تحصل على خطة تطوير واضحة.",
+          audQ1: "١. وضوح العرض وتميزه",
+          audQ2: "٢. صحة التسعير وهامش الربح",
+          audQ3: "٣. الإعلانات الممولة وجذب العملاء",
+          audQ4: "٤. المتابعة ومبيعات واتساب وتكرار الشراء",
+          audScoreTitle: "تقييم مشروعك",
+          audRecsTitle: "خطة العمل المقترحة",
+          pricingBadge: "اشتراكات بسيطة بالجنيه المصري",
+          pricingTitle: "ادفع بسهولة عبر إنستاباي وفعّل فوراً.",
+          pricingSub: "مش محتاج كريدت كارد. اختار باقتك وحوّل عبر إنستاباي وابدأ فوراً.",
+          planFreeName: "الباقة المجانية",
+          planFreeDesc: "اختبر هوامش ربح منتجاتك بالجنيه.",
+          planGrowthName: "Growth Premium",
+          planGrowthDesc: "لأصحاب البراندات اللي بتشغل إعلانات.",
+          planProName: "Founder Pro",
+          planProDesc: "النظام الكامل + تقييم المشروع التفاعلي.",
+          perMonth: "جنيه / شهر",
+          featCalc: "حاسبة التسعير ونقطة التعادل",
+          featScripts: "مولد سكريبتات الإعلانات",
+          featCal: "خطة إطلاق ٣٠ يوم",
+          featAudit: "تقييم المشروع والعرض",
+          featInStarter: "كل مميزات الباقة المجانية",
+          featInGrowth: "كل مميزات Growth Premium",
+          featSupport: "دعم فني أولوية عبر الإيميل",
+          btnUseFree: "استخدم الحاسبة المجانية",
+          btnUpGrowth: "اشترك في Growth (٢٥٠ جنيه)",
+          btnUpPro: "اشترك في Pro (٥٠٠ جنيه)",
+          adminSub: "لوحة تحكم المالك",
+          adminTitle: "الإيرادات ومراجعة تحويلات إنستاباي",
+          btnClearDemo: "مسح البيانات التجريبية",
+          btnRefresh: "تحديث",
+          revTotal: "إجمالي الإيرادات",
+          statPaid: "الأعضاء المشتركين",
+          statPending: "طلبات قيد المراجعة",
+          statUsers: "إجمالي المسجلين",
+          pendingQueue: "طلبات تحويل إنستاباي المعلقة",
+          memberDir: "دليل الأعضاء",
+          thUser: "المستخدم",
+          thTier: "الباقة الحالية",
+          thSetTier: "تغيير الباقة",
+          paySettings: "إعدادات الدفع عبر إنستاباي",
+          paySettingsSub: "أي تعديل يظهر فوراً في نافذة الدفع.",
+          lblSetIpa: "عنوان إنستاباي",
+          lblSetLink: "رابط إنستاباي المباشر",
+          lblSetPhone: "رقم الهاتف",
+          lblSetWa: "رقم الواتساب",
+          btnSaveSettings: "حفظ الإعدادات",
+          footerCopy: '© 2026 <strong class="text-white">MasrLaunch Pro</strong> — منصة رواد الأعمال وأصحاب المشاريع في مصر.',
+          footerHelp: "محتاج مساعدة؟ راسلنا على",
+          helpBtn: "محتاج مساعدة؟",
+          authSub: "تسجيل دخول محلي سريع وآمن.",
+          lblFullName: "الاسم الكامل",
+          lblEmail: "البريد الإلكتروني",
+          lblPassword: "كلمة المرور",
+          ipBadge: "الدفع عبر إنستاباي",
+          ipSub: "ادفع عبر إنستاباي بالأسفل، ثم أرسل بيانات التحويل لتفعيل حسابك.",
+          btnPayNow: "ادفع الآن عبر إنستاباي",
+          lblIpHandle: "عنوان إنستاباي",
+          btnCopyHandle: "نسخ العنوان",
+          btnCopyLink: "نسخ الرابط",
+          lblPhone: "الهاتف",
+          lblAmountDue: "المبلغ المطلوب",
+          lblSelPlan: "الباقة المختارة",
+          lblSender: "عنوان إنستاباي الخاص بك أو رقمك أو اسمك *",
+          lblRef: "ملاحظة / رقم مرجعي (اختياري)",
+          btnSubmitPay: "إرسال الطلب للمراجعة والتفعيل",
+          otpManualDesc: "لتفعيل حسابك، اطلب كود التحقق الشخصي المكون من ٦ أرقام من المالك عبر omar.tamer2522@gmail.com. وبمجرد استلامه أدخله بالأسفل.",
+          btnSendOwnerReq: "إرسال طلب إلى بريد المالك",
+          btnCopyOwnerEmail: "نسخ الإيميل",
+          lblOtpCode: "كود التحقق (٦ أرقام)",
+          btnVerifyCreate: "تأكيد الكود وإنشاء الحساب",
+          btnBackOtp: "رجوع",
+          codesCardTitle: "إدارة أكواد التحقق",
+          codesCardSub: "أكواد تحقق من ٦ أرقام صالحة للاستخدام مرة واحدة لتفعيل الحسابات الجديدة.",
+          btnCopyAllCodes: "نسخ كل الأكواد المتاحة",
+          btnGenCode: "+ توليد كود جديد"
+        }
+      };
+
+      function applyLanguage(lang) {
+        currentLang = lang === "ar" ? "ar" : "en";
+        safeSet(KEYS.LANG, currentLang);
+        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+        document.documentElement.lang = currentLang;
+        const t = I18N[currentLang];
+
+        document.getElementById("lang-toggle-btn").textContent = t.toggleBtn;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (t[key]) el.innerHTML = t[key];
+        });
+
+        setAuthMode(authMode);
+        updateInstaPayPlanUI();
+      }
+
+      // Toast helper
+      function showToast(msg, type) {
+        const container = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        const styles = type === "error"
+          ? "bg-red-500/20 border-red-500/40 text-red-200"
+          : type === "info"
+          ? "bg-indigo-500/20 border-indigo-500/40 text-indigo-200"
+          : "bg-emerald-500/20 border-emerald-500/40 text-emerald-200";
+        el.className = "pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md text-xs font-semibold shadow-xl " + styles;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 3500);
+      }
+
+      // Safe copy helper
+      function copyString(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(currentLang === "ar" ? "تم نسخ " + label : label + " copied!");
+        } catch (e) {
+          showToast("Copy failed", "error");
+        }
+        ta.remove();
+      }
+
+      // View Router with tier gating
+      function showView(viewName) {
+        const user = getSessionUser();
+        const tier = isOwner(user) ? "pro" : (user ? user.tier : "free");
+
+        if (viewName === "scripts" || viewName === "calendar") {
+          if (!user) {
+            showToast(currentLang === "ar" ? "سجّل دخولك أولاً لفتح أدوات Growth." : "Sign in to access Growth tools.", "info");
+            openAuthModal("login");
+            return;
+          }
+          if (tier === "free") {
+            showToast(currentLang === "ar" ? "قم بالترقية لباقة Growth لفتح هذه الأداة." : "Upgrade to Growth Premium to unlock this tool.", "info");
+            openInstaPayModal("growth");
+            return;
+          }
+        }
+        if (viewName === "audit") {
+          if (!user) {
+            showToast(currentLang === "ar" ? "سجّل دخولك أولاً لفتح أدوات Founder Pro." : "Sign in to access Founder Pro tools.", "info");
+            openAuthModal("login");
+            return;
+          }
+          if (tier !== "pro") {
+            showToast(currentLang === "ar" ? "قم بالترقية لباقة Founder Pro لفتح التقييم." : "Upgrade to Founder Pro to unlock the Audit Scorecard.", "info");
+            openInstaPayModal("pro");
+            return;
+          }
+        }
+        if (viewName === "admin" && !isOwner(user)) {
+          showToast("Owner access only.", "error");
+          return;
+        }
+
+        document.querySelectorAll(".view-section").forEach((sec) => sec.classList.add("hidden"));
+        const target = document.getElementById("view-" + viewName);
+        if (target) target.classList.remove("hidden");
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove("bg-slatebg-700/80", "text-white");
+          if (btn.dataset.view === viewName && viewName !== "admin") {
+            btn.classList.add("bg-slatebg-700/80", "text-white");
+          }
+        });
+
+        document.getElementById("mobile-menu").classList.add("hidden");
+        if (viewName === "admin") renderAdmin();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Sync UI with auth & settings
+      function syncUI() {
+        const user = getSessionUser();
+        const owner = isOwner(user);
+        const tier = owner ? "pro" : (user ? user.tier : "free");
+
+        document.getElementById("auth-open-btn").classList.toggle("hidden", Boolean(user));
+        document.getElementById("signout-btn").classList.toggle("hidden", !user);
+        document.getElementById("admin-nav-btn").classList.toggle("hidden", !owner);
+        document.getElementById("admin-mobile-nav-btn").classList.toggle("hidden", !owner);
+
+        const tierLabel = document.getElementById("user-tier-label");
+        const tierDot = document.getElementById("user-tier-dot");
+        tierLabel.textContent = user
+          ? (owner ? (currentLang === "ar" ? "المالك (PRO)" : "Owner (PRO)") : tier.toUpperCase())
+          : (currentLang === "ar" ? "زائر" : "Guest");
+        tierDot.className = "w-2 h-2 rounded-full " + (tier === "pro" ? "bg-indigo-400" : tier === "growth" ? "bg-emerald-400" : "bg-slate-400");
+
+        const s = getSettings();
+        document.getElementById("ip-display-ipa").textContent = s.ipa;
+        document.getElementById("ip-display-phone").textContent = s.phone;
+        document.getElementById("ip-direct-link").href = s.link;
+        document.getElementById("set-ipa").value = s.ipa;
+        document.getElementById("set-link").value = s.link;
+        document.getElementById("set-phone").value = s.phone;
+        document.getElementById("set-wa").value = s.whatsapp || "";
+
+        if (owner) renderAdmin();
+      }
+
+      // Manual Verification Code helpers
+      function generateUniqueCode() {
+        const existing = new Set([
+          ...getInviteCodes().map((c) => normalizeCode(c.code)),
+          ...getUsedCodesRegistry().map((r) => normalizeCode(r && r.code))
+        ]);
+        let code = "";
+        do {
+          code = String(Math.floor(100000 + Math.random() * 900000));
+        } while (existing.has(code));
+        return code;
+      }
+
+      function isCodeAlreadyBurned(normalizedCode, email) {
+        const codes = getInviteCodes();
+        const entry = codes.find((c) => normalizeCode(c.code) === normalizedCode);
+        if (entry && entry.used === true) return true;
+
+        const registry = getUsedCodesRegistry();
+        if (registry.some((r) => normalizeCode(r && r.code) === normalizedCode)) return true;
+
+        if (email) {
+          const users = getUsers();
+          const lowerEmail = email.toLowerCase();
+          const matchingUser = users.find((u) => u && u.email && u.email.toLowerCase() === lowerEmail);
+          if (matchingUser && Array.isArray(matchingUser.usedCodes) && matchingUser.usedCodes.map(normalizeCode).includes(normalizedCode)) {
+            return true;
+          }
+          if (pendingSignup && pendingSignup.email && pendingSignup.email.toLowerCase() === lowerEmail) {
+            const pendingUsed = Array.isArray(pendingSignup.usedCodes) ? pendingSignup.usedCodes.map(normalizeCode) : [];
+            if (pendingUsed.includes(normalizedCode)) return true;
+          }
+        }
+        return false;
+      }
+
+      function burnCodeAtomically(normalizedCode, email) {
+        const now = new Date().toISOString();
+        const lowerEmail = String(email || "").toLowerCase();
+
+        const codes = getInviteCodes();
+        const entry = codes.find((c) => normalizeCode(c.code) === normalizedCode);
+        if (entry) {
+          entry.used = true;
+          entry.usedBy = lowerEmail;
+          entry.usedAt = now;
+        } else {
+          codes.unshift({
+            code: normalizedCode,
+            used: true,
+            usedBy: lowerEmail,
+            usedAt: now,
+            createdAt: now
+          });
+        }
+        writeJSON(KEYS.INVITE_CODES, codes);
+
+        const registry = getUsedCodesRegistry();
+        if (!registry.some((r) => normalizeCode(r && r.code) === normalizedCode)) {
+          registry.unshift({
+            code: normalizedCode,
+            email: lowerEmail,
+            usedAt: now
+          });
+          writeJSON(KEYS.USED_CODES_REGISTRY, registry);
+        }
+      }
+
+      // Ad Copy Generator
+      function generateAdCopy() {
+        const product = document.getElementById("ad-product").value.trim() || "Your Product";
+        const audience = document.getElementById("ad-audience").value.trim() || "Egyptian youth";
+        const offer = document.getElementById("ad-offer").value.trim() || "Special Offer";
+        const fw = document.getElementById("ad-framework").value;
+        const lang = document.getElementById("ad-lang").value;
+        const out = document.getElementById("ad-output");
+
+        let text = "";
+        if (lang === "ar") {
+          out.classList.add("rtl-text");
+          if (fw === "PAS") {
+            text = "🔥 (" + fw + ") إعلان جاهز:\n\nلو إنت من " + audience + "، أكيد تعبت من دفع فلوس على حاجات مش بتديك الجودة اللي تستاهلها.\n\nعشان كده عملنا \"" + product + "\" بجودة عالية وسعر مصري عادل.\n\n🎁 العرض الحالي: " + offer + "\n✅ شحن سريع لكل المحافظات + الدفع عند الاستلام.\n\nابعتلنا رسالة دلوقتي قبل ما الكمية تخلص! 👇";
+          } else if (fw === "AIDA") {
+            text = "🚀 (" + fw + ") سكريبت إعلان:\n\n[Attention] بتفكر تشتري " + product + "؟ استنى ثانية!\n[Interest] مصمم مخصوص لـ " + audience + ".\n[Desire] خامة ممتازة وضمان استبدال.\n[Action] " + offer + " — اطلب دلوقتي!";
+          } else {
+            text = "🎬 (" + fw + ") Hook-Story-Offer:\n\n[Hook] أكبر غلطة بيقع فيها " + audience + " لما يشتروا " + product + "!\n[Story] دورنا كتير على جودة وسعر عادل ولما ملقيناش عملناها بنفسنا.\n[Offer] " + offer + " — اطلب الآن!";
+          }
+        } else {
+          out.classList.remove("rtl-text");
+          if (fw === "PAS") {
+            text = "🔥 (" + fw + ") Direct-Response Ad:\n\nAttention " + audience + "!\nTired of paying premium prices for \"" + product + "\" that disappoints?\n\nWe built " + product + " with real quality and fast nationwide delivery in Egypt.\n\n🎁 Offer: " + offer + "\nTap \"Shop Now\" or message us to claim yours!";
+          } else if (fw === "AIDA") {
+            text = "🚀 (" + fw + ") Ad Script:\n\n• Attention: Stop scrolling if you're in " + audience + "!\n• Interest: Meet " + product + ".\n• Desire: Fast Cash on Delivery & hassle-free exchange.\n• Action: " + offer + " — Order today!";
+          } else {
+            text = "🎬 (" + fw + ") Hook-Story-Offer:\n\n[Hook] The #1 mistake " + audience + " make when buying " + product + ".\n[Story] We got tired of overpriced options, so we perfected " + product + " for Egypt.\n[Offer] " + offer + ". Limited stock!";
+          }
+        }
+        out.textContent = text;
+        showToast(currentLang === "ar" ? "تم توليد الإعلان!" : "Ad script generated!");
+      }
+
+      // 30-Day Calendar
+      const calendars = {
+        ecommerce: [
+          { week: "Week 1: Foundation", items: ["Shoot 5 UGC unboxing videos", "Set up Pixel & WhatsApp Catalog", "Run 100 EGP/day warm-up Reel ad", "Collect first 5 customer reviews"] },
+          { week: "Week 2: Testing", items: ["Test 3 ad hooks (PAS/AIDA)", "Launch bundle offer to boost AOV", "Post packaging behind-the-scenes", "Retarget Instagram engagers"] },
+          { week: "Week 3: Scaling", items: ["Double budget on winning ad set", "Run 48h free shipping offer", "Send WhatsApp broadcast to leads", "Optimize COD confirmation script"] },
+          { week: "Week 4: Retention", items: ["Offer 15% repeat-buyer voucher", "Compile best testimonials", "Audit CPA vs net profit margin", "Plan next month's drop"] }
+        ],
+        cafe: [
+          { week: "Week 1: Local Buzz", items: ["Film drink-pour Reels", "Geo-target 5km radius", "Opening 'Bring a Friend' promo", "Update Google Maps photos"] },
+          { week: "Week 2: Creators", items: ["Invite 3 food micro-influencers", "Story poll on new drink", "Launch morning coffee bundle", "Repost UGC tags"] },
+          { week: "Week 3: Peak Days", items: ["Promote weekend night vibe", "Launch loyalty stamp card", "Retarget 3km video viewers", "Share roasting story"] },
+          { week: "Week 4: Review", items: ["Highlight best-sellers", "QR feedback card", "TikTok trend with menu", "Prep next seasonal drink"] }
+        ],
+        agency: [
+          { week: "Week 1: Authority", items: ["Publish 2 case studies", "Optimize LinkedIn/IG bio", "Build 50-lead Egypt list", "Record 60s value Reel"] },
+          { week: "Week 2: Outreach", items: ["Send 15 voice DMs", "Host 20m IG Live Q&A", "Post client win screenshots", "Offer paid audit"] },
+          { week: "Week 3: Conversion", items: ["Follow up warm leads", "Retarget profile visitors", "Share ROI breakdown", "Close 2–3 retainers"] },
+          { week: "Week 4: Systems", items: ["Ask for referrals", "Document onboarding SOP", "Turn FAQs into 4 Reels", "Raise retainer rate"] }
+        ],
+        coaching: [
+          { week: "Week 1: Positioning", items: ["Clarify transformation promise", "Create free PDF guide", "Post 3 myth-busting Reels", "Open waitlist"] },
+          { week: "Week 2: Trust", items: ["Share student win", "Host free live workshop", "Reply DMs with voice notes", "Run lead-gen ad"] },
+          { week: "Week 3: Launch", items: ["Open enrollment 5 days", "Daily countdown Stories", "Fast-action InstaPay bonus", "Answer top objections"] },
+          { week: "Week 4: Delivery", items: ["Welcome video", "Celebrate week-1 wins", "Collect testimonials", "Prep evergreen funnel"] }
+        ]
+      };
+
+      function renderCalendar() {
+        const niche = document.getElementById("cal-niche").value;
+        const done = readJSON(KEYS.CALENDAR, {});
+        const data = calendars[niche] || calendars.ecommerce;
+        document.getElementById("cal-output").innerHTML = data.map((w, wi) => `
+          <div class="p-4 rounded-xl bg-slatebg-950 border border-slatebg-700 space-y-2.5">
+            <h3 class="text-sm font-bold text-emerald-400">${w.week}</h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+              ${w.items.map((item, ii) => {
+                const k = niche + "-" + wi + "-" + ii;
+                const checked = Boolean(done[k]);
+                return `
+                  <li>
+                    <label class="flex items-start gap-2 cursor-pointer select-none">
+                      <input type="checkbox" class="cal-check mt-0.5 rounded border-slatebg-700 bg-slatebg-900" data-key="${k}" ${checked ? "checked" : ""} />
+                      <span class="${checked ? "line-through text-slate-500" : "text-slate-300"}">${item}</span>
+                    </label>
+                  </li>`;
+              }).join("")}
+            </ul>
+          </div>
+        `).join("");
+      }
+
+      // Business Audit Scorecard
+      function updateAudit() {
+        const a1 = Number(document.getElementById("aud-1").value);
+        const a2 = Number(document.getElementById("aud-2").value);
+        const a3 = Number(document.getElementById("aud-3").value);
+        const a4 = Number(document.getElementById("aud-4").value);
+        document.getElementById("aud-val-1").textContent = a1 + "/10";
+        document.getElementById("aud-val-2").textContent = a2 + "/10";
+        document.getElementById("aud-val-3").textContent = a3 + "/10";
+        document.getElementById("aud-val-4").textContent = a4 + "/10";
+
+        const score = Math.round(((a1 + a2 + a3 + a4) / 40) * 100);
+        document.getElementById("aud-score").innerHTML = score + '<span class="text-xl text-slate-500">/100</span>';
+        const grade = document.getElementById("aud-grade");
+        if (score >= 80) {
+          grade.textContent = currentLang === "ar" ? "المرحلة: جاهز للتوسع بقوة" : "Stage: Ready to Scale Aggressively";
+          grade.className = "text-xs font-bold text-emerald-400 mt-1";
+        } else if (score >= 55) {
+          grade.textContent = currentLang === "ar" ? "المرحلة: نمو جيد — عالج نقاط الضعف" : "Stage: Growing — Fix Bottlenecks";
+          grade.className = "text-xs font-bold text-indigo-300 mt-1";
+        } else {
+          grade.textContent = currentLang === "ar" ? "المرحلة: بداية — يحتاج تقوية الفانل" : "Stage: Early Traction — Leaky Funnel";
+          grade.className = "text-xs font-bold text-amber-300 mt-1";
+        }
+
+        const recs = [];
+        if (a1 < 7) recs.push(currentLang === "ar" ? "وضّح العرض الخاص بك مع ضمان أو بونص واضح." : "Sharpen your offer with a clear guarantee or bonus.");
+        if (a2 < 7) recs.push(currentLang === "ar" ? "استخدم الحاسبة المجانية لاختبار باندل بهامش ربح أعلى." : "Use the Free Calculator to test a higher-margin bundle.");
+        if (a3 < 7) recs.push(currentLang === "ar" ? "اختبر ٣ Hooks جديدة بالعامية المصرية بمولد الإعلانات." : "Test 3 new hooks in Egyptian Arabic with the Ad Script Generator.");
+        if (a4 < 7) recs.push(currentLang === "ar" ? "أضف متابعة واتساب خلال ٢٤ ساعة لاسترجاع الطلبات." : "Add a 24-hour WhatsApp follow-up to recover abandoned orders.");
+        if (recs.length === 0) recs.push(currentLang === "ar" ? "أساس قوي جداً! ركّز على مضاعفة الإعلانات الناجحة." : "Strong foundation! Scale winning creatives and add VIP upsells.");
+
+        document.getElementById("aud-recs").innerHTML = recs.map((r) => `
+          <li class="p-2.5 rounded-lg bg-slatebg-950 border border-slatebg-700 flex items-start gap-2">
+            <span class="text-emerald-400 font-bold">→</span>
+            <span>${r}</span>
+          </li>
+        `).join("");
+      }
+
+      // Admin Panel Renderer
+      function renderAdmin() {
+        const users = getUsers();
+        const payments = getPayments();
+        const pending = payments.filter((p) => p.status === "pending");
+        const approved = payments.filter((p) => p.status === "approved");
+        const revenue = approved.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        const paidCount = users.filter((u) => u.tier === "growth" || u.tier === "pro").length;
+
+        document.getElementById("adm-rev-total").textContent = revenue.toLocaleString() + " EGP";
+        document.getElementById("adm-stat-paid").textContent = String(paidCount);
+        document.getElementById("adm-stat-pending").textContent = String(pending.length);
+        document.getElementById("adm-stat-users").textContent = String(users.length);
+
+        const badge = document.getElementById("admin-pending-badge");
+        badge.textContent = String(pending.length);
+        badge.classList.toggle("hidden", pending.length === 0);
+
+        const pList = document.getElementById("adm-pending-list");
+        if (pending.length === 0) {
+          pList.innerHTML = `<p class="text-sm text-slate-400">${currentLang === "ar" ? "لا توجد طلبات دفع معلقة حالياً." : "No pending InstaPay payments right now."}</p>`;
+        } else {
+          pList.innerHTML = pending.map((p) => `
+            <div class="p-4 rounded-xl bg-slatebg-950 border border-amber-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-white text-sm">${p.name || p.email}</span>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${p.plan} • ${p.amount} EGP</span>
+                </div>
+                <p class="text-xs text-slate-400">${p.email}</p>
+                <p class="text-xs text-emerald-400 font-mono">${currentLang === "ar" ? "المرسل" : "Sender"}: ${p.sender}${p.reference ? " • " + p.reference : ""}</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button type="button" class="btn-approve px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slatebg-950 transition" data-id="${p.id}">
+                  ${currentLang === "ar" ? "موافقة وتفعيل" : "Approve & Unlock"}
+                </button>
+                <button type="button" class="btn-reject px-4 py-2 rounded-xl text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 transition" data-id="${p.id}">
+                  ${currentLang === "ar" ? "رفض" : "Reject"}
+                </button>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        const tbody = document.getElementById("adm-users-table");
+        tbody.innerHTML = users.map((u) => `
+          <tr>
+            <td class="py-3 pe-4">
+              <p class="font-semibold text-white">${u.name}</p>
+              <p class="text-xs text-slate-400">${u.email}</p>
+            </td>
+            <td class="py-3 pe-4">
+              <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                u.tier === "pro" ? "bg-indigo-500/20 text-indigo-300" : u.tier === "growth" ? "bg-emerald-500/20 text-emerald-400" : "bg-slatebg-700 text-slate-300"
+              }">${u.tier}</span>
+            </td>
+            <td class="py-3 text-end">
+              <select class="tier-select px-2.5 py-1.5 rounded-lg bg-slatebg-950 border border-slatebg-700 text-xs text-white" data-uid="${u.id}">
+                <option value="free" ${u.tier === "free" ? "selected" : ""}>Free</option>
+                <option value="growth" ${u.tier === "growth" ? "selected" : ""}>Growth</option>
+                <option value="pro" ${u.tier === "pro" ? "selected" : ""}>Pro</option>
+              </select>
+            </td>
+          </tr>
+        `).join("");
+
+        renderCodesAdmin();
+      }
+
+      function renderCodesAdmin() {
+        const codes = getInviteCodes();
+        const registry = getUsedCodesRegistry();
+        const burnedSet = new Set([
+          ...codes.filter((c) => c.used).map((c) => normalizeCode(c.code)),
+          ...registry.map((r) => normalizeCode(r && r.code))
+        ]);
+        const availableCount = codes.filter((c) => !c.used && !burnedSet.has(normalizeCode(c.code))).length;
+        const usedCount = burnedSet.size;
+
+        const badge = document.getElementById("codes-stats-badge");
+        badge.textContent = currentLang === "ar"
+          ? availableCount + " متاح • " + usedCount + " مستخدم (مقفل)"
+          : availableCount + " Available • " + usedCount + " Used (Burned)";
+
+        const grid = document.getElementById("adm-codes-grid");
+        grid.innerHTML = codes.map((item) => {
+          const norm = normalizeCode(item.code);
+          const regMatch = registry.find((r) => normalizeCode(r && r.code) === norm);
+          const isBurned = Boolean(item.used || regMatch);
+          const usedBy = item.usedBy || (regMatch && regMatch.email) || "user";
+          const usedAtRaw = item.usedAt || (regMatch && regMatch.usedAt);
+          const usedAtText = usedAtRaw ? new Date(usedAtRaw).toLocaleDateString() : "";
+
+          return `
+            <div class="p-3 rounded-xl bg-slatebg-950 border ${isBurned ? "border-rose-500/30 opacity-80" : "border-emerald-500/30"} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <p class="font-mono font-extrabold text-sm tracking-widest ${isBurned ? "text-slate-400 line-through" : "text-emerald-400"}">${item.code}</p>
+                  <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${isBurned ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/15 text-emerald-300"}">
+                    ${isBurned ? (currentLang === "ar" ? "مقفل" : "Used (Locked)") : (currentLang === "ar" ? "متاح" : "Available")}
+                  </span>
+                </div>
+                <p class="text-[10px] mt-0.5 truncate ${isBurned ? "text-rose-300/90" : "text-emerald-300"}">
+                  ${isBurned
+                    ? (currentLang === "ar" ? "مستخدم بواسطة: " : "Used by ") + usedBy + (usedAtText ? " • " + usedAtText : "")
+                    : (currentLang === "ar" ? "جاهز للاستخدام مرة واحدة" : "Ready (single-use)")}
+                </p>
+              </div>
+              <button type="button" class="btn-copy-code shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 transition" data-code="${item.code}">
+                ${currentLang === "ar" ? "نسخ" : "Copy"}
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // ================= EVENT BINDINGS =================
+      document.querySelectorAll("[data-view]").forEach((el) => {
+        el.addEventListener("click", () => showView(el.dataset.view));
+      });
+
+      document.querySelectorAll("[data-upgrade]").forEach((el) => {
+        el.addEventListener("click", () => openInstaPayModal(el.dataset.upgrade));
+      });
+
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      document.getElementById("lang-toggle-btn").addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+        updateCalculator();
+        updateAudit();
+        syncUI();
+      });
+
+      document.getElementById("auth-open-btn").addEventListener("click", () => openAuthModal("login"));
+      document.getElementById("hero-auth-btn").addEventListener("click", () => openAuthModal("signup"));
+      document.getElementById("auth-close-btn").addEventListener("click", closeAuthModal);
+      document.getElementById("auth-tab-login").addEventListener("click", () => setAuthMode("login"));
+      document.getElementById("auth-tab-signup").addEventListener("click", () => setAuthMode("signup"));
+      document.getElementById("signout-btn").addEventListener("click", () => {
+        safeRemove(KEYS.SESSION);
+        syncUI();
+        showView("home");
+        showToast(currentLang === "ar" ? "تم تسجيل الخروج." : "Signed out.");
+      });
+
+      // Auth Submit Handler
+      document.getElementById("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const password = document.getElementById("auth-password").value;
+        const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+        const users = getUsers();
+        const submitBtn = document.getElementById("auth-submit-btn");
+
+        if (!email || !email.includes("@")) {
+          return showAuthError(currentLang === "ar" ? "أدخل بريد إلكتروني صحيح." : "Enter a valid email address.");
+        }
+        if (password.length < 6) {
+          return showAuthError(currentLang === "ar" ? "كلمة المرور يجب أن لا تقل عن 6 أحرف." : "Password must be at least 6 characters.");
+        }
+
+        // Instant Owner Login -> Opens Owner Admin Panel
+        if (email === OWNER_EMAIL.toLowerCase() && password === OWNER_PASS) {
+          let ownerUser = users.find((u) => u.email.toLowerCase() === OWNER_EMAIL.toLowerCase());
+          if (!ownerUser) {
+            ownerUser = { id: "u-owner", name: "Omar Tamer", email: OWNER_EMAIL, password: OWNER_PASS, tier: "pro", verified: true, isDemo: false };
+            users.unshift(ownerUser);
+            writeJSON(KEYS.USERS, users);
+          }
+          writeJSON(KEYS.SESSION, { email: OWNER_EMAIL });
+          closeAuthModal();
+          syncUI();
+          showToast(currentLang === "ar" ? "مرحباً عمر! تم فتح لوحة تحكم المالك." : "Welcome back, Owner! Opening Admin Panel.");
+          showView("admin");
+          return;
+        }
+
+        if (authMode === "signup") {
+          if (users.some((u) => u.email.toLowerCase() === email)) {
+            return showAuthError(currentLang === "ar" ? "هذا البريد مسجل بالفعل. قم بتسجيل الدخول." : "Email already registered. Switch to Sign In.");
+          }
+          pendingSignup = { name, email, password };
+          openOtpStep(name, email);
+          showToast(
+            currentLang === "ar"
+              ? "اطلب كود التحقق من المالك لإتمام إنشاء الحساب."
+              : "Request your verification code from the owner to finish sign up.",
+            "info"
+          );
+        } else {
+          const user = users.find((u) => u.email.toLowerCase() === email);
+          if (!user) return showAuthError(currentLang === "ar" ? "الحساب غير موجود. اضغط إنشاء حساب." : "Account not found. Click 'Create Account'.");
+          if (user.password !== password) return showAuthError(currentLang === "ar" ? "كلمة المرور غير صحيحة." : "Incorrect password.");
+          writeJSON(KEYS.SESSION, { email: user.email });
+          closeAuthModal();
+          syncUI();
+          showToast(currentLang === "ar" ? "مرحباً " + user.name + "!" : "Welcome back, " + user.name + "!");
+        }
+      });
+
+      // Step 2: Manual Owner-Issued Verification Code Handlers
+      document.getElementById("btn-copy-owner-email").addEventListener("click", () => {
+        copyString(OWNER_EMAIL, currentLang === "ar" ? "إيميل المالك" : "Owner email");
+      });
+
+      document.getElementById("btn-back-otp").addEventListener("click", () => {
+        pendingSignup = null;
+        setAuthMode("signup");
+      });
+
+      document.getElementById("auth-otp-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!pendingSignup) return;
+        const entered = normalizeCode(document.getElementById("auth-otp-input").value);
+        if (entered.length !== 6) {
+          return showAuthError(
+            currentLang === "ar"
+              ? "أدخل رمز تحقق مكوناً من 6 أرقام."
+              : "Please enter a valid 6-digit verification code."
+          );
+        }
+
+        const codes = getInviteCodes();
+        const entry = codes.find((c) => normalizeCode(c.code) === entered);
+
+        if (isCodeAlreadyBurned(entered, pendingSignup.email)) {
+          return showAuthError(
+            currentLang === "ar"
+              ? "تم استخدام رمز التحقق هذا بالفعل ولا يمكن إعادة استخدامه. يرجى طلب رمز جديد من omar.tamer2522@gmail.com."
+              : "This verification code has already been used and cannot be reused. Please request a new code from omar.tamer2522@gmail.com."
+          );
+        }
+
+        if (!entry) {
+          return showAuthError(
+            currentLang === "ar"
+              ? "كود التحقق غير صحيح. يرجى طلب كود صالح من omar.tamer2522@gmail.com."
+              : "Invalid verification code. Please request a valid code from omar.tamer2522@gmail.com."
+          );
+        }
+
+        // Burn code globally + per-user, then create account
+        burnCodeAtomically(entered, pendingSignup.email);
+
+        const users = getUsers();
+        const existingIdx = users.findIndex((u) => u.email.toLowerCase() === pendingSignup.email.toLowerCase());
+        const newUser = {
+          id: existingIdx >= 0 ? users[existingIdx].id : "u-" + Date.now(),
+          name: pendingSignup.name,
+          email: pendingSignup.email,
+          password: pendingSignup.password,
+          tier: existingIdx >= 0 ? users[existingIdx].tier : "free",
+          verified: true,
+          usedCodes: Array.from(new Set([...(existingIdx >= 0 && Array.isArray(users[existingIdx].usedCodes) ? users[existingIdx].usedCodes : []), entered])),
+          isDemo: false
+        };
+        if (existingIdx >= 0) {
+          users[existingIdx] = newUser;
+        } else {
+          users.push(newUser);
+        }
+        writeJSON(KEYS.USERS, users);
+        writeJSON(KEYS.SESSION, { email: pendingSignup.email });
+        closeAuthModal();
+        syncUI();
+        showToast(currentLang === "ar" ? "تم تفعيل وإنشاء الحساب بنجاح!" : "Account verified & created successfully!");
+        showView("calculator");
+      });
+
+      // InstaPay Modal Handlers
+      document.getElementById("ip-close-btn").addEventListener("click", closeInstaPayModal);
+      document.getElementById("ip-plan-select").addEventListener("change", updateInstaPayPlanUI);
+      document.getElementById("btn-copy-handle").addEventListener("click", () => copyString(getSettings().ipa, "InstaPay Handle"));
+      document.getElementById("btn-copy-link").addEventListener("click", () => copyString(getSettings().link, "InstaPay Link"));
+
+      document.getElementById("instapay-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = getSessionUser();
+        if (!user) return;
+        const plan = document.getElementById("ip-plan-select").value;
+        const amount = plan === "pro" ? 500 : 250;
+        const sender = document.getElementById("ip-sender").value.trim();
+        const reference = document.getElementById("ip-ref").value.trim();
+        if (!sender) return;
+
+        const payments = getPayments();
+        payments.unshift({
+          id: "p-" + Date.now(),
+          userId: user.id,
+          name: user.name,
+          email: user.email,
+          plan,
+          amount,
+          sender,
+          reference,
+          status: "pending",
+          isDemo: false
+        });
+        writeJSON(KEYS.PAYMENTS, payments);
+        document.getElementById("ip-sender").value = "";
+        document.getElementById("ip-ref").value = "";
+        closeInstaPayModal();
+        showToast(currentLang === "ar" ? "تم إرسال الطلب! في انتظار المراجعة." : "Payment submitted! Pending verification.");
+        syncUI();
+      });
+
+      // Calculator Bindings
+      ["calc-price", "calc-cogs", "calc-shipping", "calc-cpa", "calc-fixed", "calc-return"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateCalculator);
+      });
+      document.getElementById("btn-recalc").addEventListener("click", () => {
+        updateCalculator();
+        showToast(currentLang === "ar" ? "تم تحديث الأرقام!" : "Numbers updated!");
+      });
+
+      // Ad Scripts Bindings
+      document.getElementById("btn-generate-ad").addEventListener("click", generateAdCopy);
+      document.getElementById("btn-copy-ad").addEventListener("click", () => {
+        copyString(document.getElementById("ad-output").textContent, "Ad script");
+      });
+
+      // Calendar Bindings
+      document.getElementById("cal-niche").addEventListener("change", renderCalendar);
+      document.getElementById("cal-output").addEventListener("change", (e) => {
+        if (e.target.classList.contains("cal-check")) {
+          const done = readJSON(KEYS.CALENDAR, {});
+          done[e.target.dataset.key] = e.target.checked;
+          writeJSON(KEYS.CALENDAR, done);
+          renderCalendar();
+        }
+      });
+
+      // Audit Bindings
+      ["aud-1", "aud-2", "aud-3", "aud-4"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateAudit);
+      });
+
+      // Admin Bindings
+      document.getElementById("btn-refresh-admin").addEventListener("click", () => {
+        renderAdmin();
+        showToast(currentLang === "ar" ? "تم تحديث البيانات." : "Admin data refreshed.");
+      });
+      document.getElementById("btn-clear-demo").addEventListener("click", () => {
+        writeJSON(KEYS.USERS, getUsers().filter((u) => !u.isDemo));
+        writeJSON(KEYS.PAYMENTS, getPayments().filter((p) => !p.isDemo));
+        renderAdmin();
+        showToast(currentLang === "ar" ? "تم مسح البيانات التجريبية!" : "Demo data cleared!", "info");
+      });
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        writeJSON(KEYS.SETTINGS, {
+          ipa: document.getElementById("set-ipa").value.trim() || DEFAULT_SETTINGS.ipa,
+          link: document.getElementById("set-link").value.trim() || DEFAULT_SETTINGS.link,
+          phone: document.getElementById("set-phone").value.trim() || DEFAULT_SETTINGS.phone,
+          whatsapp: document.getElementById("set-wa").value.trim() || DEFAULT_SETTINGS.whatsapp
+        });
+        syncUI();
+        showToast(currentLang === "ar" ? "تم حفظ إعدادات الدفع!" : "Payment settings saved!");
+      });
+
+      // Verification Codes Manager Handlers
+      document.getElementById("btn-gen-code").addEventListener("click", () => {
+        const codes = getInviteCodes();
+        const newCode = generateUniqueCode();
+        codes.unshift({
+          code: newCode,
+          used: false,
+          usedBy: null,
+          createdAt: new Date().toISOString()
+        });
+        writeJSON(KEYS.INVITE_CODES, codes);
+        renderCodesAdmin();
+        showToast(currentLang === "ar" ? "تم توليد كود جديد: " + newCode : "Generated new code: " + newCode);
+      });
+
+      document.getElementById("btn-copy-all-codes").addEventListener("click", () => {
+        const registry = getUsedCodesRegistry();
+        const burnedSet = new Set([
+          ...getInviteCodes().filter((c) => c.used).map((c) => normalizeCode(c.code)),
+          ...registry.map((r) => normalizeCode(r && r.code))
+        ]);
+        const available = getInviteCodes()
+          .filter((c) => !c.used && !burnedSet.has(normalizeCode(c.code)))
+          .map((c) => c.code);
+        if (available.length === 0) {
+          return showToast(currentLang === "ar" ? "لا توجد أكواد متاحة للنسخ." : "No available codes to copy.", "info");
+        }
+        copyString(available.join("\n"), currentLang === "ar" ? available.length + " كود متاح" : available.length + " available codes");
+      });
+
+      document.getElementById("adm-codes-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-copy-code");
+        if (!btn) return;
+        copyString(btn.dataset.code, currentLang === "ar" ? "الكود" : "Code");
+      });
+
+      document.getElementById("adm-pending-list").addEventListener("click", (e) => {
+        const id = e.target.dataset.id;
+        if (!id) return;
+        const payments = getPayments();
+        const target = payments.find((p) => p.id === id);
+        if (!target) return;
+
+        if (e.target.classList.contains("btn-approve")) {
+          target.status = "approved";
+          writeJSON(KEYS.PAYMENTS, payments);
+          const users = getUsers();
+          const u = users.find((x) => x.id === target.userId || x.email.toLowerCase() === target.email.toLowerCase());
+          if (u) {
+            u.tier = target.plan;
+            writeJSON(KEYS.USERS, users);
+          }
+          showToast(currentLang === "ar" ? "تم تفعيل باقة " + target.plan.toUpperCase() + " لـ " + target.name + "!" : "Approved & unlocked " + target.plan.toUpperCase() + " for " + target.name + "!");
+          syncUI();
+        } else if (e.target.classList.contains("btn-reject")) {
+          target.status = "rejected";
+          writeJSON(KEYS.PAYMENTS, payments);
+          showToast(currentLang === "ar" ? "تم رفض الطلب." : "Payment rejected.", "info");
+          renderAdmin();
+        }
+      });
+
+      document.getElementById("adm-users-table").addEventListener("change", (e) => {
+        if (!e.target.classList.contains("tier-select")) return;
+        const uid = e.target.dataset.uid;
+        const users = getUsers();
+        const u = users.find((x) => x.id === uid);
+        if (!u) return;
+        u.tier = e.target.value;
+        writeJSON(KEYS.USERS, users);
+        showToast(currentLang === "ar" ? "تم تحديث " + u.name + " إلى " + u.tier.toUpperCase() + "." : "Updated " + u.name + " to " + u.tier.toUpperCase() + ".");
+        syncUI();
+      });
+
+      // Boot App
+      seedData();
+      applyLanguage(currentLang);
+      updateCalculator();
+      renderCalendar();
+      updateAudit();
+      syncUI();
+      showView("home");
+    });
+  </script>
+</body>
+</html>
